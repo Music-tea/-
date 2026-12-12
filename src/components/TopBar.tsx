@@ -31,7 +31,7 @@ export function TopBar({
           onClick={() => onSelectTab('lab')}
           className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
         >
-          장면과 음악 스튜디오
+          오늘부터 음악감독(노쌤)
         </button>
 
         {/* Zone 2: Concise single-line navigation links */}

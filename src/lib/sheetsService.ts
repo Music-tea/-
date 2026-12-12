@@ -96,7 +96,7 @@ export async function fetchSpreadsheetMetadata(
 
 export async function createSubmissionSpreadsheet(
   accessToken: string,
-  title = '장면과 음악 수행평가 설계 제출 현황'
+  title = '오늘부터 음악감독(노쌤) 수행평가 설계 제출 현황'
 ): Promise<SpreadsheetMetadata> {
   const res = await fetch('https://sheets.googleapis.com/v4/spreadsheets', {
     method: 'POST',

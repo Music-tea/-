@@ -232,7 +232,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500 no-print">
-        장면과 음악 스튜디오 · 빠르기 · 셈여림 · 셈여림의 변화 · 조성 · 악기의 음색 · 주법
+        오늘부터 음악감독(노쌤) · 빠르기 · 셈여림 · 셈여림의 변화 · 조성 · 악기의 음색 · 주법
       </footer>
     </div>
   );

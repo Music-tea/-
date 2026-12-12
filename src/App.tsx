@@ -6,6 +6,7 @@ import { QuizView } from './components/QuizView';
 import { SceneStudioView } from './components/SceneStudioView';
 import { NavTab, TopBar } from './components/TopBar';
 import { DEFAULT_SCORE_CONFIG, SCENES } from './data/musicCurriculum';
+import { isValidAppsScriptUrl } from './lib/sheetsService';
 import { ElementId, ScoreConfig, ScoringMemo } from './types/music';
 
 const MEMO_STORAGE_KEY = 'scene_music_assessment_memo_v1';
@@ -60,6 +61,22 @@ export default function App() {
   const [playingQuizId, setPlayingQuizId] = useState<string | null>(null);
   const [telemetry, setTelemetry] = useState<StepTelemetry | null>(null);
   const [memo, setMemo] = useState<ScoringMemo>(loadSavedMemo);
+
+  // Capture ?submitUrl= from teacher share link on initial page load
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const submitUrl = params.get('submitUrl');
+      if (submitUrl && isValidAppsScriptUrl(submitUrl)) {
+        window.localStorage.setItem(
+          'scene_music_submit_webhook_v1',
+          submitUrl.trim()
+        );
+      }
+    } catch {
+      // Ignore URL/storage errors
+    }
+  }, []);
 
   // Subscribe to Web Audio engine telemetry
   useEffect(() => {

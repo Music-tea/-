@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, Play, Printer, RotateCcw, Square } from 'lucide-react';
+import { Check, Copy, Play, Printer, RotateCcw, Sparkles, Square } from 'lucide-react';
 import {
   ARTICULATION_OPTIONS,
   DYNAMIC_CHANGE_OPTIONS,
@@ -16,6 +16,7 @@ import {
   TimbreType,
   TonalityType,
 } from '../types/music';
+import { SheetsSubmissionPanel } from './SheetsSubmissionPanel';
 
 interface MemoViewProps {
   memo: ScoringMemo;
@@ -78,6 +79,26 @@ export function MemoView({
     }
   };
 
+  const handleFillSample = () => {
+    const sampleScene = SCENES[1]; // 비 내리는 밤 골목의 추격전
+    onChangeMemo({
+      ...memo,
+      studentName: memo.studentName.trim() || '20301 예시학생',
+      selectedSceneId: sampleScene.id,
+      customSceneNote: '어두운 골목을 달리는 30초 추격 장면',
+      config: { ...sampleScene.recommendedConfig },
+      rationale: {
+        tempo: '숨 막히는 추격 속도와 심장 박동을 살리기 위해 148 BPM으로 빠르게 설정',
+        dynamics: '추격의 긴박한 에너지를 전달하기 위해 f(세게)로 설정',
+        dynamicChange: '추격자가 점점 가까워지는 느낌을 주기 위해 크레셴도(<) 적용',
+        tonality: '불안하고 위태로운 서스펜스를 위해 감화음·반음계 선택',
+        timbre: '발걸음과 긴박한 타격감을 강조하기 위해 팀파니·타악기 선택',
+        articulation: '멈추지 않고 몰아치는 추진력을 위해 오스티나토 반복 음형 사용',
+      },
+      updatedAt: new Date().toISOString(),
+    });
+  };
+
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
@@ -135,6 +156,14 @@ export function MemoView({
           >
             <Printer className="h-3.5 w-3.5" />
             <span>인쇄</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleFillSample}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-800 whitespace-nowrap shrink-0 hover:bg-indigo-100"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>시험용 예시 채우기</span>
           </button>
           <button
             type="button"
@@ -492,6 +521,8 @@ export function MemoView({
           </div>
         </div>
       </div>
+
+      <SheetsSubmissionPanel memo={memo} />
     </section>
   );
 }
